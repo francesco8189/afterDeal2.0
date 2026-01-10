@@ -22,7 +22,34 @@
       <!-- zona trascinabile dedicata (Tauri 2) -->
       <div class="navbar-drag" data-tauri-drag-region></div>
 
+
       <div class="navbar-right">
+        <div class="lang-dd" id="langDropdown">
+          <button class="lang-btn" type="button" aria-haspopup="menu" aria-expanded="false">
+            <img id="langFlag" class="lang-flag" alt="" />
+            <span id="langCode" class="lang-code">IT</span>
+          </button>
+
+          <div class="lang-menu" role="menu" hidden>
+            <button class="lang-item" type="button" role="menuitem" data-lang="it">
+              <img class="lang-flag" data-flag="it" alt="" />
+              <span class="lang-name">Italiano</span>
+              <span class="lang-short">IT</span>
+            </button>
+
+            <button class="lang-item" type="button" role="menuitem" data-lang="en">
+              <img class="lang-flag" data-flag="en" alt="" />
+              <span class="lang-name">English</span>
+              <span class="lang-short">EN</span>
+            </button>
+
+            <button class="lang-item" type="button" role="menuitem" data-lang="de">
+              <img class="lang-flag" data-flag="de" alt="" />
+              <span class="lang-name">Deutsch</span>
+              <span class="lang-short">DE</span>
+            </button>
+          </div>
+        </div>
         <button class="win-btn" type="button" aria-label="Minimize" data-win="min">—</button>
         <button class="win-btn win-max" type="button" aria-label="Maximize" data-win="max"><span class="max-icon" aria-hidden="true">▢</span></button>
         <button class="win-btn win-close" type="button" aria-label="Close" data-win="close">✕</button>
@@ -35,14 +62,14 @@
           <li>
             <a class="menu-item" href="#/" data-link>
               <img class="icon" src="%BASE_URL%dashboard.svg" alt="" draggable="false" />
-              <span>Dashboard</span>
+              <span data-i18n="dashboard">Dashboard</span>
             </a>
           </li>
 
           <li class="menu-group" data-dd>
             <button class="menu-item" type="button" data-dd-trigger>
               <img class="icon" src="%BASE_URL%new.svg" alt="" draggable="false" />
-              <span>New</span>
+               <span data-i18n="new">New</span>
               <span class="caret" data-dd-caret>
                 <img class="chev chev-down" src="%BASE_URL%chevron-down.svg" alt="" draggable="false" />
                 <img class="chev chev-up" src="%BASE_URL%chevron-up.svg" alt="" draggable="false" />
@@ -50,9 +77,9 @@
             </button>
 
             <ul class="submenu" data-dd-menu>
-              <li><a class="menu-item" href="#/customer" data-link>Customer</a></li>
-              <li><a class="menu-item" href="#/staff" data-link>Staff</a></li>
-              <li><a class="menu-item" href="#/contract" data-link>Contract</a></li>
+              <li><a class="menu-item" href="#/customer" data-link> <span data-i18n="customer">Customer</span></a></li>
+              <li><a class="menu-item" href="#/staff" data-link> <span data-i18n="staff">Staff</span></a></li>
+              <li><a class="menu-item" href="#/contract" data-link> <span data-i18n="contract">Contract</span></a></li>
             </ul>
           </li>
 

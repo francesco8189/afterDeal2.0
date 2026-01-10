@@ -1,4 +1,5 @@
 import Navigo from "navigo";
+import { applyI18n } from "./i18n";
 
 export type ViewResult = string | HTMLElement | Promise<string | HTMLElement>;
 type ViewModule = { default: () => ViewResult };
@@ -18,11 +19,13 @@ async function mount(res: ViewResult) {
   el.innerHTML = "";
   if (typeof view === "string") el.innerHTML = view;
   else el.appendChild(view);
-  window.HSStaticMethods?.autoInit();
 
+  // ✅ traduci DOPO aver montato la pagina
+  applyI18n(document);
+
+  window.HSStaticMethods?.autoInit();
 }
 
-// helper per caricare pagine in lazy (code splitting)
 function lazy(load: () => Promise<ViewModule>) {
   return async () => {
     const mod = await load();
@@ -31,7 +34,6 @@ function lazy(load: () => Promise<ViewModule>) {
 }
 
 export function startRouter() {
-  // intercetta link con data-link e href="#/..."
   document.addEventListener("click", (e) => {
     const a = (e.target as HTMLElement).closest("a[data-link]") as HTMLAnchorElement | null;
     if (!a) return;
@@ -40,7 +42,7 @@ export function startRouter() {
     if (!href.startsWith("#")) return;
 
     e.preventDefault();
-    router.navigate(href.slice(1) || "/"); // senza '#'
+    router.navigate(href.slice(1) || "/");
   });
 
   router
@@ -53,4 +55,8 @@ export function startRouter() {
 
 export function go(path: string) {
   router.navigate(path);
+}
+
+export function refreshRoute() {
+  router.resolve();
 }
