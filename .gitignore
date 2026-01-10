@@ -1,0 +1,47 @@
+# =========================
+# Node / Vite
+# =========================
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Vite cache (nel tuo tree è dentro node_modules/.vite)
+node_modules/.vite/
+node_modules/.vite-temp/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# =========================
+# Env (segreti / config locali)
+# =========================
+.env
+.env.*
+!.env.example
+
+# =========================
+# Tauri / Rust
+# =========================
+src-tauri/target/
+src-tauri/gen/
+
+# =========================
+# Editor / OS
+# =========================
+.DS_Store
+Thumbs.db
+
+.idea/
+*.iml
+
+# VS Code (io qui terrei SOLO i file personali fuori)
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json

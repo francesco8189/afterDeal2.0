@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- evita 404 favicon -->
+    <link rel="icon" href="%BASE_URL%vite.svg" />
+  </head>
+
+  <body>
+    <header class="navbar">
+      <div class="navbar-left">
+        <img class="navbar-logo" src="%BASE_URL%icon.png" alt="Logo" draggable="false" />
+
+        <!-- toggle cliccabile SOLO sull'icona -->
+        <button id="sidebarToggle" class="sidebar-toggle" type="button" title="Close sidebar" aria-label="Toggle sidebar">
+          <img id="sidebarIcon" class="sidebar-chev" src="%BASE_URL%panel-left-close.svg" alt="Close sidebar" draggable="false" />
+        </button>
+      </div>
+
+      <!-- zona trascinabile dedicata (Tauri 2) -->
+      <div class="navbar-drag" data-tauri-drag-region></div>
+
+      <div class="navbar-right">
+        <button class="win-btn" type="button" aria-label="Minimize" data-win="min">—</button>
+        <button class="win-btn win-max" type="button" aria-label="Maximize" data-win="max"><span class="max-icon" aria-hidden="true">▢</span></button>
+        <button class="win-btn win-close" type="button" aria-label="Close" data-win="close">✕</button>
+      </div>
+    </header>
+
+    <div class="app">
+      <aside class="sidebar">
+        <ul class="menu">
+          <li>
+            <a class="menu-item" href="#/" data-link>
+              <img class="icon" src="%BASE_URL%dashboard.svg" alt="" draggable="false" />
+              <span>Dashboard</span>
+            </a>
+          </li>
+
+          <li class="menu-group" data-dd>
+            <button class="menu-item" type="button" data-dd-trigger>
+              <img class="icon" src="%BASE_URL%new.svg" alt="" draggable="false" />
+              <span>New</span>
+              <span class="caret" data-dd-caret>
+                <img class="chev chev-down" src="%BASE_URL%chevron-down.svg" alt="" draggable="false" />
+                <img class="chev chev-up" src="%BASE_URL%chevron-up.svg" alt="" draggable="false" />
+              </span>
+            </button>
+
+            <ul class="submenu" data-dd-menu>
+              <li><a class="menu-item" href="#/customer" data-link>Customer</a></li>
+              <li><a class="menu-item" href="#/staff" data-link>Staff</a></li>
+              <li><a class="menu-item" href="#/contract" data-link>Contract</a></li>
+            </ul>
+          </li>
+
+          <li><a class="menu-item" href="#/projects" data-link>Projects</a></li>
+          <li><a class="menu-item" href="#/settings" data-link>Settings</a></li>
+        </ul>
+      </aside>
+
+      <main class="content">
+        <div id="app"></div>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
